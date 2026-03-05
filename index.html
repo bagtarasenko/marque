@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarQue — Do it the MarQue Way.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #F0B429;
+      --gold-dim: #C99420;
+      --gold-glow: rgba(240, 180, 41, 0.15);
+      --bg: #0E0E0F;
+      --surface: #161618;
+      --surface-2: #1E1E21;
+      --border: rgba(255,255,255,0.07);
+      --text: #F0EEE8;
+      --text-muted: #6B6A6F;
+      --text-mid: #A09FA6;
+      --green: #3ECF8E;
+      --yellow: #F0B429;
+      --red: #F56565;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 400px;
+      background: radial-gradient(ellipse, rgba(240,180,41,0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .logo span { color: var(--gold); }
+
+    .disclaimer {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      max-width: 260px;
+      text-align: right;
+      line-height: 1.5;
+    }
+
+    .hero {
+      position: relative;
+      z-index: 10;
+      padding: 64px 32px 48px;
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 0.1s;
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 16px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 0.2s;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+      max-width: 420px;
+      margin: 0 auto;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 0.3s;
+    }
+
+    .status-section {
+      position: relative;
+      z-index: 10;
+      max-width: 560px;
+      margin: 0 auto 16px;
+      padding: 0 24px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 0.4s;
+    }
+
+    .status-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .status-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.6;
+    }
+
+    .status-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .status-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .live-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 2s ease infinite;
+    }
+
+    .status-main {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .status-indicator {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .status-indicator.quiet { background: rgba(62,207,142,0.12); }
+    .status-indicator.moderate { background: rgba(240,180,41,0.12); }
+    .status-indicator.busy { background: rgba(245,101,101,0.12); }
+    .status-indicator.closed { background: rgba(107,106,111,0.12); }
+
+    .status-text h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .status-text h2.quiet { color: var(--green); }
+    .status-text h2.moderate { color: var(--yellow); }
+    .status-text h2.busy { color: var(--red); }
+    .status-text h2.closed { color: var(--text-muted); }
+
+    .status-text p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .status-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .report-btn {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-mid);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      letter-spacing: 0.04em;
+    }
+
+    .report-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .timeline-section {
+      position: relative;
+      z-index: 10;
+      max-width: 560px;
+      margin: 0 auto 16px;
+      padding: 0 24px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 0.5s;
+    }
+
+    .section-title {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+
+    .timeline-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .timeline-row {
+      display: flex;
+      align-items: center;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s ease;
+      gap: 16px;
+    }
+
+    .timeline-row:last-child { border-bottom: none; }
+    .timeline-row:hover { background: var(--surface-2); }
+
+    .timeline-row.now {
+      background: var(--gold-glow);
+      border-left: 2px solid var(--gold);
+    }
+
+    .time-col {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-mid);
+      width: 64px;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timeline-row.now .time-col { color: var(--gold); }
+
+    .bar-col {
+      flex: 1;
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .timeline-row.now .bar-col { background: rgba(240,180,41,0.15); }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      width: 0%;
+      transition: width 1s ease;
+    }
+
+    .bar-fill.quiet { background: var(--green); }
+    .bar-fill.moderate { background: var(--yellow); }
+    .bar-fill.busy { background: var(--red); }
+
+    .crowd-col {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      width: 64px;
+      text-align: right;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .now-tag {
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(240,180,41,0.12);
+      border-radius: 4px;
+      padding: 2px 7px;
+      flex-shrink: 0;
+    }
+
+    .best-section {
+      position: relative;
+      z-index: 10;
+      max-width: 560px;
+      margin: 0 auto 16px;
+      padding: 0 24px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 0.6s;
+    }
+
+    .best-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .best-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .best-card-label {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .best-time {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .best-time.good { color: var(--green); }
+    .best-time.avoid { color: var(--red); }
+
+    .best-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .day-section {
+      position: relative;
+      z-index: 10;
+      max-width: 560px;
+      margin: 0 auto 48px;
+      padding: 0 24px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 0.7s;
+    }
+
+    .day-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .day-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-mid);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      letter-spacing: 0.04em;
+    }
+
+    .day-pill:hover {
+      border-color: rgba(240,180,41,0.4);
+      color: var(--text);
+    }
+
+    .day-pill.active {
+      background: var(--gold-glow);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    footer {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 32px;
+      border-top: 1px solid var(--border);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    footer a { color: var(--gold); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    @media (max-width: 480px) {
+      header { padding: 20px; }
+      .disclaimer { display: none; }
+      .hero { padding: 48px 20px 36px; }
+      .status-section, .timeline-section, .best-section, .day-section { padding: 0 16px; }
+      .status-card { padding: 22px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Mar<span>Que</span></div>
+    <div class="disclaimer">Student project. Not affiliated with Marquette University.</div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-eyebrow" id="heroEyebrow">AMU Food Court · Spring 2026</div>
+    <h1>Skip the line.<br><em>Do it the MarQue Way.</em></h1>
+    <p>Crowd predictions based on class schedules. Know before you go.</p>
+  </section>
+
+  <div class="status-section">
+    <div class="status-card">
+      <div class="status-header">
+        <span class="status-label">Current Status — AMU</span>
+        <span class="live-badge"><span class="live-dot"></span>Live</span>
+      </div>
+      <div class="status-main">
+        <div class="status-indicator" id="statusIcon"></div>
+        <div class="status-text">
+          <h2 id="statusText"></h2>
+          <p id="statusSub"></p>
+        </div>
+      </div>
+      <div class="status-meta">
+        <span id="statusTime"></span>
+        <button class="report-btn" onclick="showReportModal()">📍 Report status</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="timeline-section">
+    <div class="section-title">Today's forecast</div>
+    <div class="timeline-card" id="timelineCard"></div>
+  </div>
+
+  <div class="best-section">
+    <div class="section-title">Today's highlights</div>
+    <div class="best-grid">
+      <div class="best-card">
+        <div class="best-card-label">🟢 Best window</div>
+        <div class="best-time good" id="bestTime">—</div>
+        <div class="best-sub" id="bestSub">Predicted quiet time</div>
+      </div>
+      <div class="best-card">
+        <div class="best-card-label">🔴 Avoid</div>
+        <div class="best-time avoid" id="worstTime">—</div>
+        <div class="best-sub" id="worstSub">Peak surge expected</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-section">
+    <div class="section-title" style="margin-bottom:10px;">View another day</div>
+    <div class="day-pills" id="dayPills"></div>
+  </div>
+
+  <footer>
+    <strong style="color: var(--text-mid);">MarQue</strong> &nbsp;·&nbsp;
+    Made by a Marquette student, for Marquette students &nbsp;·&nbsp;
+    <a href="https://instagram.com/themarqueway">@themarqueway</a><br>
+    Not affiliated with Marquette University.
+  </footer>
+
+  <script>
+    const PREDICTIONS = {
+      M: [
+        { time: "08:00", students: 312 },
+        { time: "09:00", students: 198 },
+        { time: "10:00", students: 767 },
+        { time: "11:00", students: 770 },
+        { time: "12:00", students: 480 },
+        { time: "13:00", students: 666 },
+        { time: "14:00", students: 652 },
+        { time: "15:10", students: 804 },
+        { time: "16:00", students: 210 },
+        { time: "17:00", students: 88 },
+        { time: "18:00", students: 40 },
+      ],
+      T: [
+        { time: "09:00", students: 180 },
+        { time: "10:55", students: 620 },
+        { time: "12:00", students: 513 },
+        { time: "12:25", students: 548 },
+        { time: "13:30", students: 280 },
+        { time: "15:10", students: 901 },
+        { time: "15:25", students: 434 },
+        { time: "16:00", students: 190 },
+        { time: "17:00", students: 70 },
+      ],
+      W: [
+        { time: "08:00", students: 290 },
+        { time: "10:00", students: 774 },
+        { time: "11:00", students: 773 },
+        { time: "12:00", students: 620 },
+        { time: "13:00", students: 431 },
+        { time: "15:25", students: 418 },
+        { time: "16:00", students: 200 },
+        { time: "17:00", students: 60 },
+      ],
+      Th: [
+        { time: "09:00", students: 210 },
+        { time: "10:55", students: 620 },
+        { time: "12:00", students: 460 },
+        { time: "12:25", students: 544 },
+        { time: "13:55", students: 423 },
+        { time: "15:25", students: 435 },
+        { time: "16:00", students: 180 },
+        { time: "17:00", students: 55 },
+      ],
+      F: [
+        { time: "08:00", students: 250 },
+        { time: "10:00", students: 807 },
+        { time: "11:00", students: 853 },
+        { time: "12:00", students: 564 },
+        { time: "13:00", students: 738 },
+        { time: "14:00", students: 675 },
+        { time: "15:00", students: 320 },
+        { time: "16:00", students: 90 },
+      ]
+    };
+
+    const DAY_NAMES = { M: "Monday", T: "Tuesday", W: "Wednesday", Th: "Thursday", F: "Friday" };
+    const DAY_ORDER = ["M", "T", "W", "Th", "F"];
+
+    function getTodayKey() {
+      const d = new Date().getDay();
+      return ["", "M", "T", "W", "Th", "F", ""][d] || null;
+    }
+
+    function fmt12(t) {
+      let [h, m] = t.split(":").map(Number);
+      const ap = h >= 12 ? "pm" : "am";
+      h = h % 12 || 12;
+      return `${h}:${String(m).padStart(2,"0")}${ap}`;
+    }
+
+    function getNowMin() {
+      const n = new Date();
+      return n.getHours() * 60 + n.getMinutes();
+    }
+
+    function toMin(t) {
+      const [h, m] = t.split(":").map(Number);
+      return h * 60 + m;
+    }
+
+    function getLevel(students, max) {
+      const p = students / max;
+      if (p < 0.35) return "quiet";
+      if (p < 0.65) return "moderate";
+      return "busy";
+    }
+
+    const globalMax = Math.max(...Object.values(PREDICTIONS).flat().map(x => x.students));
+
+    function renderStatus(dayKey) {
+      const data = PREDICTIONS[dayKey];
+      const nowMin = getNowMin();
+      let current = data[0];
+      for (let i = data.length - 1; i >= 0; i--) {
+        if (toMin(data[i].time) <= nowMin) { current = data[i]; break; }
+      }
+      const level = getLevel(current.students, globalMax);
+      document.getElementById("statusIcon").className = `status-indicator ${level}`;
+      document.getElementById("statusIcon").textContent = { quiet:"🟢", moderate:"🟡", busy:"🔴" }[level];
+      const h2 = document.getElementById("statusText");
+      h2.className = level;
+      h2.textContent = { quiet:"Quiet", moderate:"Moderate", busy:"Busy" }[level];
+      document.getElementById("statusSub").textContent = {
+        quiet: "Good time to grab food — lines should be short.",
+        moderate: "Moderate traffic. Might be a short wait.",
+        busy: "Class just let out. Expect lines."
+      }[level];
+      const now = new Date();
+      document.getElementById("statusTime").textContent =
+        `Prediction for ${now.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})} · Based on class schedules`;
+    }
+
+    function renderTimeline(dayKey) {
+      const data = PREDICTIONS[dayKey];
+      const nowMin = getNowMin();
+      const isToday = dayKey === getTodayKey();
+      const card = document.getElementById("timelineCard");
+      card.innerHTML = "";
+
+      data.forEach(({ time, students }) => {
+        const isNow = isToday && Math.abs(toMin(time) - nowMin) < 60;
+        const level = getLevel(students, globalMax);
+        const pct = Math.round((students / globalMax) * 100);
+        const row = document.createElement("div");
+        row.className = `timeline-row${isNow ? " now" : ""}`;
+        row.innerHTML = `
+          <span class="time-col">${fmt12(time)}</span>
+          <div class="bar-col"><div class="bar-fill ${level}" data-w="${pct}%"></div></div>
+          <span class="crowd-col">~${students}</span>
+          ${isNow ? '<span class="now-tag">Now</span>' : ""}
+        `;
+        card.appendChild(row);
+      });
+
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        document.querySelectorAll(".bar-fill").forEach(el => { el.style.width = el.dataset.w; });
+      }));
+    }
+
+    function renderHighlights(dayKey) {
+      const sorted = [...PREDICTIONS[dayKey]].sort((a,b) => a.students - b.students);
+      const q = sorted[0], b = sorted[sorted.length-1];
+      document.getElementById("bestTime").textContent = fmt12(q.time);
+      document.getElementById("bestSub").textContent = `~${q.students} students expected`;
+      document.getElementById("worstTime").textContent = fmt12(b.time);
+      document.getElementById("worstSub").textContent = `~${b.students} students expected`;
+    }
+
+    function renderDayPills(selected) {
+      const todayKey = getTodayKey();
+      const c = document.getElementById("dayPills");
+      c.innerHTML = "";
+      DAY_ORDER.forEach(k => {
+        const btn = document.createElement("button");
+        btn.className = `day-pill${k === selected ? " active" : ""}`;
+        btn.textContent = DAY_NAMES[k] + (k === todayKey ? " · Today" : "");
+        btn.onclick = () => switchDay(k);
+        c.appendChild(btn);
+      });
+    }
+
+    function switchDay(key) {
+      const isToday = key === getTodayKey();
+      document.getElementById("heroEyebrow").textContent =
+        `${DAY_NAMES[key]}${isToday ? " · Today" : ""} · AMU Food Court · Spring 2026`;
+      document.querySelector(".section-title").textContent =
+        isToday ? "Today's forecast" : `${DAY_NAMES[key]}'s forecast`;
+      if (isToday) renderStatus(key);
+      renderTimeline(key);
+      renderHighlights(key);
+      renderDayPills(key);
+    }
+
+    function showReportModal() {
+      alert("📍 Reporter network coming soon.\n\nWant to help? DM us @themarqueway on Instagram.");
+    }
+
+    function init() {
+      const todayKey = getTodayKey();
+      const startDay = todayKey || "M";
+      if (!todayKey) {
+        document.getElementById("statusIcon").className = "status-indicator closed";
+        document.getElementById("statusIcon").textContent = "⛔";
+        document.getElementById("statusText").className = "closed";
+        document.getElementById("statusText").textContent = "Closed";
+        document.getElementById("statusSub").textContent = "AMU is closed on weekends.";
+        document.getElementById("statusTime").textContent = "Check back Monday";
+      } else {
+        renderStatus(startDay);
+      }
+      renderTimeline(startDay);
+      renderHighlights(startDay);
+      renderDayPills(startDay);
+    }
+
+    init();
+  </script>
+</body>
+</html>
